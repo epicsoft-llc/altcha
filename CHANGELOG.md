@@ -13,6 +13,12 @@ the versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 **A release is a git tag `X.Y.Z`** that matches `version` in `package.json`. CI builds `X.Y.Z`, `X.Y`, `X`
 from it, moves `latest` and creates the GitHub release from the entry below.
 
+## [0.7.1] - 2026-11-30
+
+### Changed
+
+- ALTCHA widget `3.7.0` (was `3.4.1`) and `altcha-lib` `2.10.0` (was `2.6.0`)
+
 ## [0.7.0] - 2026-11-21
 
 **Breaking:** `GET /widget.external.js` is gone - use `GET /widget.csp.js`, see below.
