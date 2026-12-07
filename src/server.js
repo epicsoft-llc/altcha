@@ -38,8 +38,9 @@ function readJsonFile(relative) {
   return JSON.parse(fs.readFileSync(new URL(relative, ROOT), 'utf8'));
 }
 
-// Every file in ui/ is served under its own name; index.html also as '/'.
-function loadAssets() {
+// Every file in ui/ is served under its own name; index.html also as '/'. php/tools/build-widget.mjs writes the widgets
+// from here for the PHP edition, so both editions serve the same files.
+export function loadAssets() {
   const version = readJsonFile('package.json').version;
   const widgetVersion = readJsonFile('node_modules/altcha/package.json').version;
   const widget = (dir, file, type = TYPES['.js']) => ({

@@ -10,6 +10,7 @@ A self-hosted service that protects web forms with [ALTCHA](https://altcha.org) 
 * Container registry: https://gitlab.com/epicsoft-networks/altcha/container_registry
 * Docker Hub: https://hub.docker.com/r/epicsoft/altcha
 * Changelog: https://gitlab.com/epicsoft-networks/altcha/-/blob/main/CHANGELOG.md
+* PHP edition for web hosting without Docker - challenge, verify, submit and widget from a git clone: [docs/php.md](https://gitlab.com/epicsoft-networks/altcha/-/blob/main/docs/php.md)
 * License: MIT
 
 | | |
@@ -342,6 +343,7 @@ npm ci
 npm test                                                  # node --test, no Docker needed
 HMAC_SECRET=$(openssl rand -hex 32) DATA_DIR=./data npm start
 docker build -t altcha:dev .
+npm run php:widget                                        # after a widget update: the files of the PHP edition
 ```
 
 Node.js 24.15 or newer — SQLite comes from the built-in `node:sqlite` module. `.vfox.toml` pins the version used for development.

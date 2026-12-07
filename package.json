@@ -11,7 +11,8 @@
   },
   "scripts": {
     "start": "node src/server.js",
-    "test": "node --test \"test/*.test.js\""
+    "test": "node --test \"test/*.test.js\"",
+    "php:widget": "node php/tools/build-widget.mjs"
   },
   "dependencies": {
     "altcha": "3.7.0",

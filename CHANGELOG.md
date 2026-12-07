@@ -13,6 +13,15 @@ the versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 **A release is a git tag `X.Y.Z`** that matches `version` in `package.json`. CI builds `X.Y.Z`, `X.Y`, `X`
 from it, moves `latest` and creates the GitHub release from the entry below.
 
+## [Unreleased]
+
+### Added
+
+- PHP edition for web hosting without Docker or Node.js, in `php/`: `GET /challenge`, `POST /verify` and `POST /submit`
+  with the requests and answers of the image, challenges that verify in both editions with the same secret, the same
+  widget files, mail through the host's `mail()` or SMTP, sites in a configuration file next to the clone. It runs from a
+  git clone without Composer - see `docs/php.md`. A release adds `altcha-php-X.Y.Z.zip` to the package registry
+
 ## [0.7.1] - 2026-11-30
 
 ### Changed
