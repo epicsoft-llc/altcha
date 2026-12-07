@@ -7,7 +7,9 @@
 
 declare(strict_types=1);
 
-[, $port, $messages, $mechanisms] = $argv + [3 => 'plain'];
+/** @var list<string> $arguments */
+$arguments = is_array($_SERVER['argv'] ?? null) ? $_SERVER['argv'] : [];
+[, $port, $messages, $mechanisms] = $arguments + [1 => '0', 2 => 'messages.jsonl', 3 => 'plain'];
 $server = stream_socket_server("tcp://127.0.0.1:{$port}", $errorCode, $errorText);
 if ($server === false) {
     fwrite(STDERR, "cannot listen: {$errorText}\n");
