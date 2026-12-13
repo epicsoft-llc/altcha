@@ -1,6 +1,6 @@
 {
   "name": "altcha-service",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "private": true,
   "description": "Self-hosted ALTCHA challenge, verification and form mail service with an admin web UI",
   "license": "MIT",
@@ -11,10 +11,11 @@
   },
   "scripts": {
     "start": "node src/server.js",
-    "test": "node --test \"test/*.test.js\""
+    "test": "node --test \"test/*.test.js\"",
+    "php:widget": "node php/tools/build-widget.mjs"
   },
   "dependencies": {
-    "altcha": "3.7.0",
+    "altcha": "3.9.0",
     "altcha-lib": "2.10.0"
   }
 }

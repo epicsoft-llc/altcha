@@ -12,3 +12,7 @@ Thumbs.db
 ### AI assistant ###
 CLAUDE.md
 .claude/
+
+### PHP edition ###
+php/vendor/
+php/.phpunit.cache/

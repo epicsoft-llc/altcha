@@ -1,0 +1,39 @@
+{
+    "name": "epicsoft/altcha-php",
+    "description": "PHP edition of the ALTCHA service for web hosting: challenge, verification and form mail without Docker or Node.js",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.2"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5",
+        "squizlabs/php_codesniffer": "^3.13"
+    },
+    "suggest": {
+        "ext-openssl": "SMTP with STARTTLS or TLS",
+        "ext-pdo_sqlite": "keeps spent challenges and rate limits in SQLite instead of a JSON file"
+    },
+    "autoload": {
+        "psr-4": {
+            "AltchaService\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "AltchaService\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "8.2.0"
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "lint": "phpcs"
+    }
+}

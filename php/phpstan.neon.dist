@@ -1,0 +1,11 @@
+parameters:
+    level: 9
+    paths:
+        - src
+        - public
+        - tests
+        - bootstrap.php
+        - config.example.php
+    phpVersion:
+        min: 80200
+        max: 80599

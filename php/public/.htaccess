@@ -1,0 +1,10 @@
+# Every request goes to index.php, which answers the routes of the service and serves the widget files - there is
+# no other file in this directory to be served. No Options line: some hosts do not allow one here, and that would be
+# a 500 for every request.
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^index\.php$ - [L]
+  RewriteRule ^ index.php [L]
+</IfModule>

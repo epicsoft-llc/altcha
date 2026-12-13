@@ -1,0 +1,177 @@
+{
+  "library": "2.10.0",
+  "subkeys": {
+    "secret": "fixture-secret-0123456789-0123456789-abcdef",
+    "challengeSignature": "0add5e28132fb67dd5b1ce72ece8f69ac9d9b222a677f0dcd33f84d4a25246cb",
+    "keySignature": "1bce4eb93b5c708b5dfd263c8e825f5bcd733f5612ae6293f939bde89028d514"
+  },
+  "challenges": [
+    {
+      "algorithm": "PBKDF2/SHA-256",
+      "secret": "fixture-secret-0123456789-0123456789-abcdef",
+      "challenge": {
+        "parameters": {
+          "algorithm": "PBKDF2/SHA-256",
+          "cost": 5000,
+          "data": {
+            "site": "example"
+          },
+          "expiresAt": 4102444800,
+          "keyLength": 32,
+          "keyPrefix": "fbdf30b6e6806b3a2f37355083758e36",
+          "keySignature": "6c540147b24a7e0652d95945f090899b552d177109971582ed8b9fd53ead9a2f",
+          "nonce": "6971f649d39fbf60ede1313e30ad71bf",
+          "salt": "a200b4aa1b144c748bd81ecbc5e0e5e8"
+        },
+        "signature": "bbab36736589caf2109feaaebfb8cc838dc3eb8f365ee00eba7b9e219a1171a5"
+      },
+      "solution": {
+        "counter": 6,
+        "derivedKey": "fbdf30b6e6806b3a2f37355083758e3619d5efbcd0cc034eb010ae035a1db625"
+      }
+    },
+    {
+      "algorithm": "PBKDF2/SHA-384",
+      "secret": "fixture-secret-0123456789-0123456789-abcdef",
+      "challenge": {
+        "parameters": {
+          "algorithm": "PBKDF2/SHA-384",
+          "cost": 5000,
+          "data": {
+            "site": "example"
+          },
+          "expiresAt": 4102444800,
+          "keyLength": 32,
+          "keyPrefix": "c46c96822205575708a9ecd1d6f101c6",
+          "keySignature": "e49a3eda80299ebc9352bc6ff86908f713ab4f9dd207f5422300bc2463792947",
+          "nonce": "f0b4a94067e84f76439a1b78f0b2a131",
+          "salt": "ebc3da9c0b80142d8512f51109047d18"
+        },
+        "signature": "bb29e92338f830ff16679a634117e1c55dea07b82cd4056348583bb9f6ba2b1e"
+      },
+      "solution": {
+        "counter": 3,
+        "derivedKey": "c46c96822205575708a9ecd1d6f101c6ee2ebeb5c9f92d1778d3cc9140bcb445"
+      }
+    },
+    {
+      "algorithm": "PBKDF2/SHA-512",
+      "secret": "fixture-secret-0123456789-0123456789-abcdef",
+      "challenge": {
+        "parameters": {
+          "algorithm": "PBKDF2/SHA-512",
+          "cost": 5000,
+          "data": {
+            "site": "example"
+          },
+          "expiresAt": 4102444800,
+          "keyLength": 32,
+          "keyPrefix": "22b3a72a586acd6004104549ec0d88ff",
+          "keySignature": "5b7f75f29c45e2f340dc770375d7eb7a7425aad0972f036395084046786fc6ec",
+          "nonce": "99286af0178d62cd77d6720b925cae67",
+          "salt": "f94f2e0ddef963445a9e6f28e76f5f42"
+        },
+        "signature": "1682ed74a058491614efcd1a2b85458d9fe5234df7bf5dffa45fa851004b904d"
+      },
+      "solution": {
+        "counter": 3,
+        "derivedKey": "22b3a72a586acd6004104549ec0d88ffb09978fca72578621828de4c0bf39760"
+      }
+    },
+    {
+      "algorithm": "SHA-256",
+      "secret": "fixture-secret-0123456789-0123456789-abcdef",
+      "challenge": {
+        "parameters": {
+          "algorithm": "SHA-256",
+          "cost": 5000,
+          "data": {
+            "site": "example"
+          },
+          "expiresAt": 4102444800,
+          "keyLength": 32,
+          "keyPrefix": "3bd63fce1bef2c97087c5302fb350d7a",
+          "keySignature": "bff15019d483be1af49cdc0c1befac82b2428f93aa8a6f54520332fe34b37bf9",
+          "nonce": "dae802c89398b89b36d5df5d4a0e192e",
+          "salt": "981328ff45dec228c50f93dbd042ce90"
+        },
+        "signature": "7b9770371005f0d951d730950829b43fe74d3a61a3b3a83c386436f7c7c41c6d"
+      },
+      "solution": {
+        "counter": 3,
+        "derivedKey": "3bd63fce1bef2c97087c5302fb350d7a9a755b289f6d4ab376da1d5fca6979e2"
+      }
+    },
+    {
+      "algorithm": "SHA-384",
+      "secret": "fixture-secret-0123456789-0123456789-abcdef",
+      "challenge": {
+        "parameters": {
+          "algorithm": "SHA-384",
+          "cost": 5000,
+          "data": {
+            "site": "example"
+          },
+          "expiresAt": 4102444800,
+          "keyLength": 32,
+          "keyPrefix": "6865bd7a80394081d215b0b4dbe98a3b",
+          "keySignature": "752d75bfb3f05b4c3a227f6cc31b42396245aa5a5e9fa038e1eb9637c2b64f97",
+          "nonce": "f9d1aa992b5ff470f4825f118109cdb3",
+          "salt": "718d5a1f67e79819c8f5a2d2e36385c2"
+        },
+        "signature": "952c11c061c7e6f6b68035ec3244f821154a132158c14eb3a1688fbe85a87a1d"
+      },
+      "solution": {
+        "counter": 3,
+        "derivedKey": "6865bd7a80394081d215b0b4dbe98a3b6229f9ebff56af71a243e3db23286a3d"
+      }
+    },
+    {
+      "algorithm": "SHA-512",
+      "secret": "fixture-secret-0123456789-0123456789-abcdef",
+      "challenge": {
+        "parameters": {
+          "algorithm": "SHA-512",
+          "cost": 5000,
+          "data": {
+            "site": "example"
+          },
+          "expiresAt": 4102444800,
+          "keyLength": 32,
+          "keyPrefix": "49ba2b1d82c2d0e9560d0291c75cf850",
+          "keySignature": "e18962586a41ed4f9ec7a0fd4977ad87b5bcd6c4fa7b6e915fb5e21ff79ab2f8",
+          "nonce": "2374b767a23bf21e950b8e474754161d",
+          "salt": "4cce7e412a5a4333f8a2aee2e3232dee"
+        },
+        "signature": "db717087c9e5b9960d0b2074b9ecd9a4e8c7f3022b0fb6501b211ebc264354dd"
+      },
+      "solution": {
+        "counter": 8,
+        "derivedKey": "49ba2b1d82c2d0e9560d0291c75cf850ddf54f835ef9c3fb8100f990670f6891"
+      }
+    },
+    {
+      "algorithm": "PBKDF2/SHA-256",
+      "secret": "fixture-secret-0123456789-0123456789-abcdef",
+      "challenge": {
+        "parameters": {
+          "algorithm": "PBKDF2/SHA-256",
+          "cost": 5000,
+          "data": {
+            "site": "example"
+          },
+          "expiresAt": 4102444800,
+          "keyLength": 32,
+          "keyPrefix": "e7515ec7012381ce7144318f68951600",
+          "nonce": "694bbcb5acb7070085306198346941de",
+          "salt": "d0563dc011d16ae930b76ce4025e1526"
+        },
+        "signature": "7f77c8dd685fcdd4dc5c038235b3d52eca64545c7333e28548025b332e8cf732"
+      },
+      "solution": {
+        "counter": 7,
+        "derivedKey": "e7515ec7012381ce7144318f689516000c7629fdf89576d7f05b42978f1f2615"
+      }
+    }
+  ]
+}

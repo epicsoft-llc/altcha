@@ -15,6 +15,37 @@ test:
     - npm ci --no-audit --no-fund
     - npm test
 
+#### The PHP edition on every PHP version that still gets security fixes: tests, static analysis, coding standard.
+#### Composer only brings the tools - the edition itself needs nothing but PHP.
+php:
+  stage: test
+  image: php:${PHP_VERSION}-cli
+  parallel:
+    matrix:
+      - PHP_VERSION: ["8.2", "8.3", "8.4", "8.5"]
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq --no-install-recommends git unzip > /dev/null
+    #### the installer as Composer documents it: checked against its published signature before it runs
+    - php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+    - php -r "if (hash_file('sha384', 'composer-setup.php') !== trim(file_get_contents('https://composer.github.io/installer.sig'))) { echo 'installer corrupt'; exit(1); }"
+    - php composer-setup.php --quiet --install-dir=/usr/local/bin --filename=composer && rm composer-setup.php
+  script:
+    - cd php
+    - composer install --no-interaction --no-progress --prefer-dist
+    - vendor/bin/phpunit
+    - vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+    - vendor/bin/phpcs
+
+#### Both editions side by side with one secret: challenges of either verify in the other, same mails, same refusals,
+#### same widget files. Alpine's PHP package carries the version in its name - raise it when Alpine drops it.
+php-interop:
+  stage: test
+  image: node:24-alpine
+  script:
+    - apk add --no-cache php84 php84-openssl php84-pdo_sqlite > /dev/null
+    - npm ci --no-audit --no-fund
+    - PHP_BINARY=php84 node --test php/tests/interop.test.mjs
+
 #### The tokens go in over stdin: '-p' would put them in the process list of the runner,
 #### where every other process on that machine can read them.
 .docker:
@@ -123,6 +154,25 @@ uploadReadme:
   retry: 2
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
+
+#### The PHP edition for web hosting without git: the folder 'altcha' with php/ minus tests and tools, the licence and
+#### docs/php.md as README. Into the generic package registry of this project with the job token - no other secret.
+php-release:
+  stage: release
+  image: alpine:latest
+  script:
+    - apk add --no-cache zip curl > /dev/null
+    - mkdir -p dist/altcha
+    - cp -r php LICENSE dist/altcha/
+    - cp docs/php.md dist/altcha/README.md
+    - cd dist/altcha/php && rm -rf tests tools vendor composer.json composer.lock phpunit.xml.dist phpstan.neon.dist phpcs.xml.dist && cd ../..
+    - zip -qr "altcha-php-${CI_COMMIT_TAG}.zip" altcha
+    - 'curl --fail-with-body --header "JOB-TOKEN: ${CI_JOB_TOKEN}" --upload-file "altcha-php-${CI_COMMIT_TAG}.zip" "${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/packages/generic/altcha-php/${CI_COMMIT_TAG}/altcha-php-${CI_COMMIT_TAG}.zip"'
+  artifacts:
+    paths:
+      - dist/altcha-php-*.zip
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^\d+\.\d+\.\d+$/
 
 #### The code reaches GitHub through the GitLab push mirror, so this job waits for the tag there.
 #### GITHUB_TOKEN: fine-grained token with Contents read and write, a protected variable - the tag must be protected too.
