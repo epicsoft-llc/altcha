@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (ოფიციალური ვებსაიტი)",
+  ariaLinkLabel: "Altcha (ოფიციალური ვებსაიტი, იხსნება ახალ ჩანართში)",
   enterCode: "შეიყვანეთ კოდი",
-  enterCodeAria: "შეიყვანეთ კოდი, რომელსაც გაიგონებთ. აუდიოს მოსასმენად დააჭირეთ Space-ს.",
+  enterCodeAria: "შეიყვანეთ კოდი სურათიდან. კოდის მოსასმენად დააჭირეთ Space-ს.",
   error: "ვერიფიკაცია ჩაიშალა. სცადეთ მოგვიანებით.",
   expired: "ვერიფიკაციის ვადა გავიდა. სცადეთ ხელახლა.",
   footer: 'დაცულია <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (ოფიციალური ვებსაიტი, იხსნება ახალ ჩანართში)">ALTCHA</a>-ით',
-  getAudioChallenge: "მიიღეთ აუდიო გამოწვევა",
+  getAudioChallenge: "კოდის აუდიოს დაკვრა",
   label: "მე არ ვარ რობოტი",
   loading: "იტვირთება...",
-  reload: "განახლება",
+  reload: "ახალი კოდის მიღება",
   verify: "დადასტურება",
   verificationRequired: "საჭიროა ვერიფიკაცია!",
   verified: "დადასტურებულია",
   verifying: "დადასტურება მიმდინარეობს...",
   waitAlert: "დადასტურება მიმდინარეობს... გთხოვთ, დაიცადეთ.",
   cancel: "გაუქმება",
-  enterCodeFromImage: "გაგრძელების მიზნით, გთხოვთ შეიყვანოთ კოდი ქვემოთ მოცემული სურათიდან."
+  close: "ვერიფიკაციის ფანჯრის დახურვა",
+  audioError: "აუდიოს დაკვრა ვერ მოხერხდა. ხელახლა საცდელად მიიღეთ ახალი კოდი.",
+  codeImageAlt: "შესაყვანი კოდის CAPTCHA სურათი",
+  enterCodeFromImage: "იმის დასადასტურებლად, რომ რობოტი არ ხართ, შეიყვანეთ კოდი ქვემოთ მოცემული სურათიდან."
 };
 globalThis.$altcha.i18n.set("ka", i18n);

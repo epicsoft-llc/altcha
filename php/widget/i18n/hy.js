@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (պաշտոնական կայք)",
+  ariaLinkLabel: "Altcha (պաշտոնական կայք, բացվում է նոր ներդիրում)",
   enterCode: "Մուտքագրեք կոդը",
-  enterCodeAria: "Մուտքագրեք այն կոդը, որը լսում եք։ Ձայնը նվագելու համար սեղմեք բացատ (Space):",
+  enterCodeAria: "Մուտքագրեք պատկերի կոդը։ Կոդը լսելու համար սեղմեք բացատ (Space)։",
   error: "Հաստատումը ձախողվեց։ Փորձեք ավելի ուշ։",
   expired: "Հաստատման ժամկետը լրացել է։ Փորձեք կրկին։",
   footer: 'Պաշտպանված է <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (պաշտոնական կայք, բացվում է նոր ներդիրում)">ALTCHA</a>-ի կողմից',
-  getAudioChallenge: "Ստանալ ձայնային առաջադրանք",
+  getAudioChallenge: "Նվագարկել կոդի ձայնը",
   label: "Ես ռոբոտ չեմ",
   loading: "Բեռնվում է...",
-  reload: "Թարմացնել",
+  reload: "Ստանալ նոր կոդ",
   verify: "Հաստատել",
   verificationRequired: "Պահանջվում է հաստատում։",
   verified: "Հաստատված է",
   verifying: "Հաստատվում է...",
   waitAlert: "Հաստատվում է... խնդրում ենք սպասել։",
   cancel: "Չեղարկել",
-  enterCodeFromImage: "Շարունակելու համար, խնդրում ենք մուտագրել ստորև պատկերից վերցված կոդը:"
+  close: "Փակել ստուգման պատուհանը",
+  audioError: "Չհաջողվեց նվագարկել ձայնը։ Ստացեք նոր կոդ՝ կրկին փորձելու համար։",
+  codeImageAlt: "Մուտքագրվող կոդի CAPTCHA պատկեր",
+  enterCodeFromImage: "Հաստատելու համար, որ ռոբոտ չեք, մուտքագրեք ստորև պատկերի կոդը։"
 };
 globalThis.$altcha.i18n.set("hy", i18n);

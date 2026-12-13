@@ -15,7 +15,7 @@
     "php:widget": "node php/tools/build-widget.mjs"
   },
   "dependencies": {
-    "altcha": "3.7.0",
+    "altcha": "3.9.0",
     "altcha-lib": "2.10.0"
   }
 }

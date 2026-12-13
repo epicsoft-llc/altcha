@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (sito ufficiale)",
+  ariaLinkLabel: "Altcha (sito ufficiale, si apre in una nuova scheda)",
   enterCode: "Inserisci il codice",
-  enterCodeAria: "Inserisci il codice che senti. Premi Spazio per riprodurre l’audio.",
+  enterCodeAria: "Inserisci il codice dell’immagine. Premi Spazio per ascoltare il codice.",
   error: "Verifica fallita. Riprova più tardi.",
   expired: "Verifica scaduta. Riprova.",
   footer: 'Protetto da <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (sito ufficiale, si apre in una nuova scheda)">ALTCHA</a>',
-  getAudioChallenge: "Ottieni una sfida audio",
+  getAudioChallenge: "Riproduci l’audio del codice",
   label: "Non sono un robot",
   loading: "Caricamento...",
-  reload: "Ricarica",
+  reload: "Ottieni un nuovo codice",
   verify: "Verifica",
   verificationRequired: "Verifica richiesta!",
   verified: "Verificato",
   verifying: "Verifica in corso...",
   waitAlert: "Verifica in corso... attendere.",
   cancel: "Annulla",
-  enterCodeFromImage: "Per procedere, inserisci il codice dall’immagine sottostante."
+  close: "Chiudi la finestra di verifica",
+  audioError: "Impossibile riprodurre l’audio. Ottieni un nuovo codice per riprovare.",
+  codeImageAlt: "Immagine CAPTCHA del codice da inserire",
+  enterCodeFromImage: "Per confermare che non sei un robot, inserisci il codice dell’immagine sottostante."
 };
 globalThis.$altcha.i18n.set("it", i18n);

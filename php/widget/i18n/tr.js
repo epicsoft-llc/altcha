@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (resmi web sitesi)",
+  ariaLinkLabel: "Altcha (resmi web sitesi, yeni sekmede açılır)",
   enterCode: "Kodu girin",
-  enterCodeAria: "Duyduğunuz kodu girin. Ses dosyasını oynatmak için Boşluk tuşuna basın.",
+  enterCodeAria: "Resimdeki kodu girin. Kodu dinlemek için Boşluk tuşuna basın.",
   error: "Doğrulama başarısız oldu. Lütfen daha sonra tekrar deneyin.",
   expired: "Doğrulama süresi doldu. Lütfen tekrar deneyin.",
   footer: 'ALTCHA tarafından korunuyor <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (resmi web sitesi, yeni sekmede açılır)">ALTCHA</a>',
-  getAudioChallenge: "Sesli doğrulama al",
+  getAudioChallenge: "Kodu sesli oynat",
   label: "Ben robot değilim",
   loading: "Yükleniyor...",
-  reload: "Yeniden yükle",
+  reload: "Yeni kod al",
   verify: "Doğrula",
   verificationRequired: "Doğrulama gerekli!",
   verified: "Doğrulandı",
   verifying: "Doğrulama yapılıyor...",
   waitAlert: "Doğrulama yapılıyor... lütfen bekleyin.",
   cancel: "İptal",
-  enterCodeFromImage: "Devam etmek için lütfen aşağıdaki resimdeki kodu girin."
+  close: "Doğrulama penceresini kapat",
+  audioError: "Ses oynatılamadı. Tekrar denemek için yeni kod alın.",
+  codeImageAlt: "Girilecek kodun CAPTCHA resmi",
+  enterCodeFromImage: "Robot olmadığınızı doğrulamak için lütfen aşağıdaki resimdeki kodu girin."
 };
 globalThis.$altcha.i18n.set("tr", i18n);

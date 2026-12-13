@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (oficiálna webová stránka)",
+  ariaLinkLabel: "Altcha (oficiálna webová stránka, otvorí sa na novej karte)",
   enterCode: "Zadajte kód",
-  enterCodeAria: "Zadajte kód, ktorý počujete. Stlačením medzerníka prehráte zvuk.",
+  enterCodeAria: "Zadajte kód z obrázka. Stlačením medzerníka si kód vypočujete.",
   error: "Verifikácia zlyhala. Skúste to znova neskôr.",
   expired: "Verifikácia vypršala. Skúste to znova.",
   footer: 'Chránené <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (oficiálna webová stránka, otvorí sa na novej karte)">ALTCHA</a>',
-  getAudioChallenge: "Získať audio výzvu",
+  getAudioChallenge: "Prehrať zvukový kód",
   label: "Nie som robot",
   loading: "Načítava sa...",
-  reload: "Obnoviť",
+  reload: "Získať nový kód",
   verify: "Verifikovať",
   verificationRequired: "Vyžaduje sa overenie!",
   verified: "Verifikované",
   verifying: "Prebieha verifikácia...",
   waitAlert: "Prebieha verifikácia... prosím čakajte.",
   cancel: "Zrušiť",
-  enterCodeFromImage: "Na pokračovanie, prosím, zadajte kód z obrázka nižšie."
+  close: "Zavrieť okno overenia",
+  audioError: "Zvuk sa nepodarilo prehrať. Získajte nový kód a skúste to znova.",
+  codeImageAlt: "Obrázok CAPTCHA s kódom na zadanie",
+  enterCodeFromImage: "Na potvrdenie, že nie ste robot, zadajte kód z obrázka nižšie."
 };
 globalThis.$altcha.i18n.set("sk", i18n);

@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (rasmiy veb-sayt)",
+  ariaLinkLabel: "Altcha (rasmiy veb-sayt, yangi varaqda ochiladi)",
   enterCode: "Kodni kiriting",
-  enterCodeAria: "Eshitgan kodingizni kiriting. Audioni ijro etish uchun Boʻsh joy tugmasini bosing.",
+  enterCodeAria: "Rasmdagi kodni kiriting. Kodni eshitish uchun Boʻsh joy tugmasini bosing.",
   error: "Tekshiruv muvaffaqiyatsiz tugadi. Keyinroq qayta urinib koʻring.",
   expired: "Tekshiruv muddati tugadi. Qayta urinib koʻring.",
   footer: '<a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (rasmiy veb-sayt, yangi varaqda ochiladi)">ALTCHA</a> tomonidan himoyalangan',
-  getAudioChallenge: "Audio sinovni olish",
+  getAudioChallenge: "Kodni audio shaklda tinglash",
   label: "Men robot emasman",
   loading: "Yuklanmoqda...",
-  reload: "Qayta yuklash",
+  reload: "Yangi kod olish",
   verify: "Tekshirish",
   verificationRequired: "Tekshiruv talab qilinadi!",
   verified: "Tekshirildi",
   verifying: "Tekshirilmoqda...",
   waitAlert: "Tekshirilmoqda... iltimos kuting.",
   cancel: "Bekor qilish",
-  enterCodeFromImage: "Davom etish uchun, iltimos, quyidagi rasmda koʻrsatilgan kodni kiriting."
+  close: "Tekshiruv oynasini yopish",
+  audioError: "Audioni ijro etib boʻlmadi. Qayta urinish uchun yangi kod oling.",
+  codeImageAlt: "Kiritiladigan kodning CAPTCHA rasmi",
+  enterCodeFromImage: "Robot emasligingizni tasdiqlash uchun quyidagi rasmda koʻrsatilgan kodni kiriting."
 };
 globalThis.$altcha.i18n.set("uz", i18n);

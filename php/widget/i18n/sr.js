@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (zvanična web stranica)",
+  ariaLinkLabel: "Altcha (zvanična web stranica, otvara se u novoj kartici)",
   enterCode: "Unesite kod",
-  enterCodeAria: "Unesite kod koji čujete. Pritisnite Space da biste pustili zvuk.",
+  enterCodeAria: "Unesite kod sa slike. Pritisnite Space da biste čuli kod.",
   error: "Verifikacija nije uspela. Pokušajte ponovo kasnije.",
   expired: "Verifikacija je istekla. Pokušajte ponovo.",
   footer: 'Zaštićeno od strane <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (zvanična web stranica, otvara se u novoj kartici)">ALTCHA</a>',
-  getAudioChallenge: "Dohvatite audio izazov",
+  getAudioChallenge: "Pusti zvučni zapis koda",
   label: "Nisam robot",
   loading: "Učitavanje...",
-  reload: "Ponovo učitaj",
+  reload: "Dobij novi kod",
   verify: "Verifikuj",
   verificationRequired: "Verifikacija je obavezna!",
   verified: "Verifikovano",
   verifying: "Verifikacija u toku...",
   waitAlert: "Verifikacija u toku... molimo vas da sačekate.",
-  cancel: "Откажи",
-  enterCodeFromImage: "Да бисте наставили, унесите код са слике испод."
+  cancel: "Otkaži",
+  close: "Zatvori prozor za verifikaciju",
+  audioError: "Zvučni zapis nije moguće pustiti. Dobijte novi kod da biste pokušali ponovo.",
+  codeImageAlt: "CAPTCHA slika koda za unos",
+  enterCodeFromImage: "Da biste potvrdili da niste robot, unesite kod sa slike ispod."
 };
 globalThis.$altcha.i18n.set("sr", i18n);

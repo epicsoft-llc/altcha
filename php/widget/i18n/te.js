@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (అధికారిక వెబ్‌సైట్)",
+  ariaLinkLabel: "Altcha (అధికారిక వెబ్‌సైట్, కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది)",
   enterCode: "కోడ్‌ని నమోదు చేయండి",
-  enterCodeAria: "మీరు విన్న కోడ్‌ని నమోదు చేయండి. ఆడియో ప్లే చేయడానికి స్పేస్‌ను నొక్కండి.",
+  enterCodeAria: "చిత్రంలో ఉన్న కోడ్‌ను నమోదు చేయండి. కోడ్ వినడానికి స్పేస్‌ను నొక్కండి.",
   error: "చెకింగ్ విఫలమైంది. దయచేసి మరల ప్రయత్నించండి.",
   expired: "చెకింగ్ కాలం ముగిసింది. దయచేసి మరల ప్రయత్నించండి.",
   footer: 'ఈ సైట్ రక్షించబడింది <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (అధికారిక వెబ్‌సైట్, కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది)">ALTCHA</a>',
-  getAudioChallenge: "ఆడియో ఛాలెంజ్ పొందండి",
+  getAudioChallenge: "కోడ్ ఆడియోను ప్లే చేయండి",
   label: "నేను రోబోట్ కాదు",
   loading: "లోడ్ అవుతోంది...",
-  reload: "మళ్ళీ లోడ్ చేయండి",
+  reload: "కొత్త కోడ్ పొందండి",
   verify: "ధ్రువీకరించు",
   verificationRequired: "ధృవీకరణ అవసరం!",
   verified: "ధ్రువీకరించబడింది",
   verifying: "ధ్రువీకరణ జరుగుతుంది...",
   waitAlert: "ధ్రువీకరణ జరుగుతుంది... దయచేసి వేచి ఉండండి.",
   cancel: "రద్దు చేయండి",
-  enterCodeFromImage: "కొనసాగడానికి, దయచేసి క్రింది చిత్రంలో ఉన్న కోడ్‌ను నమోదు చేయండి."
+  close: "ధృవీకరణ విండోను మూసివేయండి",
+  audioError: "ఆడియోను ప్లే చేయడం సాధ్యపడలేదు. మళ్లీ ప్రయత్నించడానికి కొత్త కోడ్ పొందండి.",
+  codeImageAlt: "నమోదు చేయవలసిన కోడ్ యొక్క CAPTCHA చిత్రం",
+  enterCodeFromImage: "మీరు రోబోట్ కాదని నిర్ధారించడానికి, దయచేసి క్రింది చిత్రంలో ఉన్న కోడ్‌ను నమోదు చేయండి."
 };
 globalThis.$altcha.i18n.set("te", i18n);

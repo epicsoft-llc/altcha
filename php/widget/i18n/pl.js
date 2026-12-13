@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (oficjalna strona internetowa)",
+  ariaLinkLabel: "Altcha (oficjalna strona internetowa, otwiera się w nowej karcie)",
   enterCode: "Wprowadź kod",
-  enterCodeAria: "Wpisz kod, który słyszysz. Naciśnij Spację, aby odtworzyć dźwięk.",
+  enterCodeAria: "Wpisz kod z obrazka. Naciśnij Spację, aby odsłuchać kod.",
   error: "Weryfikacja nie powiodła się. Spróbuj ponownie później.",
   expired: "Weryfikacja wygasła. Spróbuj ponownie.",
   footer: 'Chronione przez <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (oficjalna strona internetowa, otwiera się w nowej karcie)">ALTCHA</a>',
-  getAudioChallenge: "Pobierz zadanie dźwiękowe",
+  getAudioChallenge: "Odtwórz kod w formie dźwiękowej",
   label: "Nie jestem robotem",
   loading: "Ładowanie...",
-  reload: "Odśwież",
+  reload: "Pokaż nowy kod",
   verify: "Zweryfikuj",
   verificationRequired: "Wymagana weryfikacja!",
   verified: "Zweryfikowano",
   verifying: "Weryfikacja...",
   waitAlert: "Trwa weryfikacja... proszę czekać.",
   cancel: "Anuluj",
-  enterCodeFromImage: "Aby kontynuować, wprowadź kod z poniższego obrazka."
+  close: "Zamknij okno weryfikacji",
+  audioError: "Nie udało się odtworzyć dźwięku. Pokaż nowy kod, aby spróbować ponownie.",
+  codeImageAlt: "Obrazek CAPTCHA z kodem do wpisania",
+  enterCodeFromImage: "Aby potwierdzić, że nie jesteś robotem, wprowadź kod z poniższego obrazka."
 };
 globalThis.$altcha.i18n.set("pl", i18n);

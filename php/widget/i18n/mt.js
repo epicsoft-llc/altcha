@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (sit uffiċjali)",
+  ariaLinkLabel: "Altcha (sit uffiċjali, jinfetaħ f’tab ġdida)",
   enterCode: "Idħol il-kodiċi",
-  enterCodeAria: "Idħol il-kodiċi li tisma’. Agħfas Spazju biex tindaqq l-awdjo.",
+  enterCodeAria: "Daħħal il-kodiċi mill-immaġni. Agħfas Spazju biex tisma’ l-kodiċi.",
   error: "Il-verifika falliet. Erġa’ pprova aktar tard.",
   expired: "Il-verifika skadiet. Erġa’ pprova.",
   footer: 'Protett minn <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (sit uffiċjali, jinfetaħ f’tab ġdida)">ALTCHA</a>',
-  getAudioChallenge: "Ikseb sfida bl-awdjo",
+  getAudioChallenge: "Indaqq l-awdjo tal-kodiċi",
   label: "M’inix robot",
   loading: "Qed jitgħabba...",
-  reload: "Ittella’ mill-ġdid",
+  reload: "Ikseb kodiċi ġdid",
   verify: "Ivverifika",
   verificationRequired: "Verifika meħtieġa!",
   verified: "Ivverifikat",
   verifying: "Verifika għaddejja...",
   waitAlert: "Verifika għaddejja... stenna ftit.",
   cancel: "Ikkanċella",
-  enterCodeFromImage: "Biex tipproċedi, jekk jogħġbok daħħal il-kodiċi mill-immaġni hawn taħt."
+  close: "Agħlaq it-tieqa tal-verifika",
+  audioError: "L-awdjo ma setax jindaqq. Ikseb kodiċi ġdid biex terġa’ tipprova.",
+  codeImageAlt: "Immaġni CAPTCHA tal-kodiċi li trid iddaħħal",
+  enterCodeFromImage: "Biex tikkonferma li m’intix robot, daħħal il-kodiċi mill-immaġni hawn taħt."
 };
 globalThis.$altcha.i18n.set("mt", i18n);

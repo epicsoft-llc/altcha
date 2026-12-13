@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (officiel hjemmeside)",
+  ariaLinkLabel: "Altcha (officiel hjemmeside, åbner i en ny fane)",
   enterCode: "Indtast kode",
-  enterCodeAria: "Indtast den kode, du hører. Tryk på mellemrumstasten for at afspille lyd.",
+  enterCodeAria: "Indtast koden fra billedet. Tryk på mellemrumstasten for at høre koden.",
   error: "Verificering mislykkedes. Prøv venligst igen senere.",
   expired: "Verificering udløbet. Prøv venligst igen.",
   footer: 'Beskyttet af <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (officiel hjemmeside, åbner i en ny fane)">ALTCHA</a>',
-  getAudioChallenge: "Hent lydudfordring",
+  getAudioChallenge: "Afspil koden som lyd",
   label: "Jeg er ikke en robot",
   loading: "Indlæser...",
-  reload: "Genindlæs",
+  reload: "Få en ny kode",
   verify: "Verificer",
   verificationRequired: "Verificering kræves!",
   verified: "Verificeret",
   verifying: "Verificerer...",
   waitAlert: "Verificerer... vent venligst.",
   cancel: "Annuller",
-  enterCodeFromImage: "For at fortsætte, bedes du indtaste koden fra billedet herunder."
+  close: "Luk bekræftelsesvinduet",
+  audioError: "Lyden kunne ikke afspilles. Få en ny kode for at prøve igen.",
+  codeImageAlt: "CAPTCHA-billede af koden, der skal indtastes",
+  enterCodeFromImage: "For at bekræfte, at du ikke er en robot, skal du indtaste koden fra billedet herunder."
 };
 globalThis.$altcha.i18n.set("da", i18n);

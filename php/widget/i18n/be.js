@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (афіцыйны сайт)",
+  ariaLinkLabel: "Altcha (афіцыйны сайт, адкрываецца ў новай укладцы)",
   enterCode: "Увядзіце код",
-  enterCodeAria: "Увядзіце код, які вы чуеце. Націсніце прабел, каб прайграць аўдыё.",
+  enterCodeAria: "Увядзіце код з малюнка. Націсніце прабел, каб пачуць код.",
   error: "Праверка не прайшла. Паспрабуйце пазней.",
   expired: "Тэрмін праверкі скончыўся. Паспрабуйце зноў.",
   footer: 'Абаронена <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (афіцыйны сайт, адкрываецца ў новай укладцы)">ALTCHA</a>',
-  getAudioChallenge: "Атрымаць аўдыё выклік",
+  getAudioChallenge: "Прайграць код у аўдыё",
   label: "Я не робат",
   loading: "Загрузка...",
-  reload: "Перазагрузіць",
+  reload: "Атрымаць новы код",
   verify: "Праверыць",
   verificationRequired: "Патрабуецца праверка!",
   verified: "Праверана",
   verifying: "Правяраем...",
   waitAlert: "Праверка... калі ласка, пачакайце.",
   cancel: "Скасаваць",
-  enterCodeFromImage: "Каб працягнуць, увядзіце код з малюнка ніжэй."
+  close: "Закрыць акно праверкі",
+  audioError: "Не ўдалося прайграць аўдыё. Атрымайце новы код, каб паспрабаваць зноў.",
+  codeImageAlt: "CAPTCHA-малюнак з кодам для ўводу",
+  enterCodeFromImage: "Каб пацвердзіць, што вы не робат, увядзіце код з малюнка ніжэй."
 };
 globalThis.$altcha.i18n.set("be", i18n);

@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (site oficial)",
+  ariaLinkLabel: "Altcha (site oficial, se deschide într-o filă nouă)",
   enterCode: "Introduceți codul",
-  enterCodeAria: "Introduceți codul pe care îl auziți. Apăsați Spațiu pentru a reda audio.",
+  enterCodeAria: "Introduceți codul din imagine. Apăsați Spațiu pentru a asculta codul.",
   error: "Verificarea a eșuat. Încearcă din nou mai târziu.",
   expired: "Verificarea a expirat. Încearcă din nou.",
   footer: 'Protejat de <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (site oficial, se deschide într-o filă nouă)">ALTCHA</a>',
-  getAudioChallenge: "Obține o provocare audio",
+  getAudioChallenge: "Redați codul audio",
   label: "Nu sunt un robot",
   loading: "Se încarcă...",
-  reload: "Reîncarcă",
+  reload: "Obțineți un cod nou",
   verify: "Verifică",
   verificationRequired: "Verificare necesară!",
   verified: "Verificat",
   verifying: "Se verifică...",
   waitAlert: "Se verifică... te rugăm să aștepți.",
   cancel: "Anulare",
-  enterCodeFromImage: "Pentru a continua, vă rugăm să introduceți codul din imaginea de mai jos."
+  close: "Închideți fereastra de verificare",
+  audioError: "Codul audio nu a putut fi redat. Obțineți un cod nou pentru a încerca din nou.",
+  codeImageAlt: "Imagine CAPTCHA cu codul de introdus",
+  enterCodeFromImage: "Pentru a confirma că nu sunteți un robot, introduceți codul din imaginea de mai jos."
 };
 globalThis.$altcha.i18n.set("ro", i18n);

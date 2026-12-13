@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (ametlik veebisait)",
+  ariaLinkLabel: "Altcha (ametlik veebisait, avaneb uuel vahelehel)",
   enterCode: "Sisesta kood",
-  enterCodeAria: "Sisestage kuuldu kood. Vajutage tühikut, et esitada heli.",
+  enterCodeAria: "Sisestage pildil olev kood. Koodi kuulamiseks vajutage tühikut.",
   error: "Kinnitamine ebaõnnestus. Proovi hiljem uuesti.",
   expired: "Kinnitamine aegus. Proovi uuesti.",
   footer: 'Kaitstud <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (ametlik veebisait, avaneb uuel vahelehel)">ALTCHA</a> poolt',
-  getAudioChallenge: "Hangi heliülesanne",
+  getAudioChallenge: "Esita kood helina",
   label: "Ma ei ole robot",
   loading: "Laadimine...",
-  reload: "Laadi uuesti",
+  reload: "Hangi uus kood",
   verify: "Kinnita",
   verificationRequired: "Kontroll on vajalik!",
   verified: "Kinnitatud",
   verifying: "Kinnitamine...",
   waitAlert: "Kinnitamine... palun oota.",
   cancel: "Tühista",
-  enterCodeFromImage: "Jätkamiseks sisestage alloleval pildil olev kood."
+  close: "Sulge kinnitusaken",
+  audioError: "Heli ei õnnestunud esitada. Proovimiseks hangi uus kood.",
+  codeImageAlt: "Sisestatava koodi CAPTCHA-pilt",
+  enterCodeFromImage: "Kinnitamaks, et te ei ole robot, sisestage alloleval pildil olev kood."
 };
 globalThis.$altcha.i18n.set("et", i18n);

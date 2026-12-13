@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (tovuti rasmi)",
+  ariaLinkLabel: "Altcha (tovuti rasmi, inafunguka kwenye kichupo kipya)",
   enterCode: "Weka nambari",
-  enterCodeAria: "Weka nambari unayosikia. Bonyeza Space kucheza sauti.",
+  enterCodeAria: "Weka nambari kutoka kwenye picha. Bonyeza Space kusikia nambari.",
   error: "Uthibitishaji umeshindwa. Jaribu tena baadaye.",
   expired: "Uthibitishaji umeisha. Jaribu tena.",
   footer: 'Imealindwa na <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (tovuti rasmi, inafunguka kwenye kichupo kipya)">ALTCHA</a>',
-  getAudioChallenge: "Pata changamoto ya sauti",
+  getAudioChallenge: "Cheza sauti ya nambari",
   label: "Mimi sio roboti",
   loading: "Inapakia...",
-  reload: "Pakia tena",
+  reload: "Pata nambari mpya",
   verify: "Thibitisha",
   verificationRequired: "Uthibitishaji unahitajika!",
   verified: "Imethibitishwa",
   verifying: "Inathibitisha...",
   waitAlert: "Inathibitisha... tafadhali subiri.",
   cancel: "Ghairi",
-  enterCodeFromImage: "Ili kuendelea, tafadhali weka nambari kutoka kwa picha hapa chini."
+  close: "Funga dirisha la uthibitishaji",
+  audioError: "Sauti haikuweza kuchezwa. Pata nambari mpya ili ujaribu tena.",
+  codeImageAlt: "Picha ya CAPTCHA ya nambari ya kuweka",
+  enterCodeFromImage: "Ili kuthibitisha kuwa wewe si roboti, tafadhali weka nambari kutoka kwenye picha hapa chini."
 };
 globalThis.$altcha.i18n.set("sw", i18n);

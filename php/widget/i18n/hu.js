@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (hivatalos weboldal)",
+  ariaLinkLabel: "Altcha (hivatalos weboldal, új lapon nyílik meg)",
   enterCode: "Írja be a kódot",
-  enterCodeAria: "Írja be a hallott kódot. Nyomja meg a Szóköz billentyűt a hang lejátszásához.",
+  enterCodeAria: "Írja be a képen látható kódot. Nyomja meg a Szóköz billentyűt a kód meghallgatásához.",
   error: "A hitelesítés nem sikerült. Próbáld meg később újra.",
   expired: "A hitelesítés lejárt. Próbáld újra.",
   footer: 'Védve a következő által: <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (hivatalos weboldal, új lapon nyílik meg)">ALTCHA</a>',
-  getAudioChallenge: "Hangalapú kihívás kérése",
+  getAudioChallenge: "A kód lejátszása hangként",
   label: "Nem vagyok robot",
   loading: "Betöltés...",
-  reload: "Újratöltés",
+  reload: "Új kód kérése",
   verify: "Ellenőrzés",
   verificationRequired: "Ellenőrzés szükséges!",
   verified: "Ellenőrizve",
   verifying: "Ellenőrzés folyamatban...",
   waitAlert: "Ellenőrzés folyamatban... kérlek várj.",
   cancel: "Mégse",
-  enterCodeFromImage: "A folytatáshoz, kérjük, adja meg az alábbi kép kódját."
+  close: "Ellenőrző ablak bezárása",
+  audioError: "A hangot nem sikerült lejátszani. Kérjen új kódot az újrapróbálkozáshoz.",
+  codeImageAlt: "CAPTCHA-kép a beírandó kóddal",
+  enterCodeFromImage: "Annak megerősítéséhez, hogy nem robot, adja meg az alábbi képen látható kódot."
 };
 globalThis.$altcha.i18n.set("hu", i18n);

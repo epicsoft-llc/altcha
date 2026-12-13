@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (officiell webbplats)",
+  ariaLinkLabel: "Altcha (officiell webbplats, öppnas i ny flik)",
   enterCode: "Ange kod",
-  enterCodeAria: "Ange koden du hör. Tryck på mellanslag för att spela upp ljudet.",
+  enterCodeAria: "Ange koden från bilden. Tryck på mellanslag för att höra koden.",
   error: "Verifiering misslyckades. Försök igen senare.",
   expired: "Verifieringen har gått ut. Försök igen.",
   footer: 'Skyddad av <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (officiell webbplats, öppnas i ny flik)">ALTCHA</a>',
-  getAudioChallenge: "Få ljudutmaning",
+  getAudioChallenge: "Spela upp koden som ljud",
   label: "Jag är inte en robot",
   loading: "Laddar...",
-  reload: "Ladda om",
+  reload: "Hämta en ny kod",
   verify: "Verifiera",
   verificationRequired: "Verifiering krävs!",
   verified: "Verifierad",
   verifying: "Verifierar...",
   waitAlert: "Verifierar... vänligen vänta.",
   cancel: "Avbryt",
-  enterCodeFromImage: "För att fortsätta, ange koden från bilden nedan."
+  close: "Stäng verifieringsfönstret",
+  audioError: "Ljudet kunde inte spelas upp. Hämta en ny kod för att försöka igen.",
+  codeImageAlt: "CAPTCHA-bild med koden att ange",
+  enterCodeFromImage: "För att bekräfta att du inte är en robot, ange koden från bilden nedan."
 };
 globalThis.$altcha.i18n.set("sv", i18n);

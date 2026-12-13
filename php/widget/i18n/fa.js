@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (وب‌سایت رسمی)",
+  ariaLinkLabel: "Altcha (وب‌سایت رسمی، در برگه جدید باز می‌شود)",
   enterCode: "کد را وارد کنید",
-  enterCodeAria: "کدی که می‌شنوید را وارد کنید. برای پخش صدا Space را فشار دهید.",
+  enterCodeAria: "کد داخل تصویر را وارد کنید. برای شنیدن کد، Space را فشار دهید.",
   error: "احراز هویت ناموفق بود. بعداً دوباره تلاش کنید.",
   expired: "احراز هویت منقضی شد. دوباره تلاش کنید.",
   footer: 'محافظت شده توسط <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (وب‌سایت رسمی، در برگه جدید باز می‌شود)">ALTCHA</a>',
-  getAudioChallenge: "دریافت چالش صوتی",
+  getAudioChallenge: "پخش صوتی کد",
   label: "من ربات نیستم",
   loading: "در حال بارگذاری...",
-  reload: "بارگذاری مجدد",
+  reload: "دریافت کد جدید",
   verify: "تایید",
   verificationRequired: "احراز هویت لازم است!",
   verified: "تایید شد",
   verifying: "در حال تایید...",
   waitAlert: "در حال تایید... لطفا منتظر بمانید.",
   cancel: "لغو کردن",
-  enterCodeFromImage: "برای ادامه، لطفاً کد تصویر زیر را وارد کنید."
+  close: "بستن پنجره تأیید",
+  audioError: "پخش صدا ممکن نشد. برای تلاش دوباره، کد جدید دریافت کنید.",
+  codeImageAlt: "تصویر CAPTCHA کدی که باید وارد شود",
+  enterCodeFromImage: "برای تأیید اینکه ربات نیستید، کد تصویر زیر را وارد کنید."
 };
 globalThis.$altcha.i18n.set("fa", i18n);

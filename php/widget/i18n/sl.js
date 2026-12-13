@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (uradna spletna stran)",
+  ariaLinkLabel: "Altcha (uradna spletna stran, odpre se v novem zavihku)",
   enterCode: "Vnesite kodo",
-  enterCodeAria: "Vnesite kodo, ki jo slišite. Pritisnite preslednico za predvajanje zvoka.",
+  enterCodeAria: "Vnesite kodo s slike. Pritisnite preslednico, da slišite kodo.",
   error: "Preverjanje ni uspelo. Poskusite znova kasneje.",
   expired: "Preverjanje je poteklo. Poskusite znova.",
   footer: 'Zaščiteno z <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (uradna spletna stran, odpre se v novem zavihku)">ALTCHA</a>',
-  getAudioChallenge: "Pridobite zvočni izziv",
+  getAudioChallenge: "Predvajaj zvočni posnetek kode",
   label: "Nisem robot",
   loading: "Nalagam...",
-  reload: "Ponovno naloži",
+  reload: "Pridobi novo kodo",
   verify: "Preveri",
   verificationRequired: "Potrebna je preveritev!",
   verified: "Preverjeno",
   verifying: "Preverjanje...",
   waitAlert: "Preverjanje... prosim počakajte.",
   cancel: "Preklic",
-  enterCodeFromImage: "Za nadaljevanje, prosimo, vnesite kodo s slike spodaj."
+  close: "Zapri okno za preverjanje",
+  audioError: "Zvočnega posnetka ni bilo mogoče predvajati. Pridobite novo kodo in poskusite znova.",
+  codeImageAlt: "Slika CAPTCHA s kodo za vnos",
+  enterCodeFromImage: "Da potrdite, da niste robot, vnesite kodo s slike spodaj."
 };
 globalThis.$altcha.i18n.set("sl", i18n);

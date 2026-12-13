@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (επίσημος ιστότοπος)",
+  ariaLinkLabel: "Altcha (επίσημος ιστότοπος, ανοίγει σε νέα καρτέλα)",
   enterCode: "Εισαγάγετε κωδικό",
-  enterCodeAria: "Εισαγάγετε τον κωδικό που ακούτε. Πατήστε Space για να παίξετε τον ήχο.",
+  enterCodeAria: "Εισαγάγετε τον κωδικό από την εικόνα. Πατήστε Space για να ακούσετε τον κωδικό.",
   error: "Η επαλήθευση απέτυχε. Δοκιμάστε ξανά αργότερα.",
   expired: "Η επαλήθευση έληξε. Δοκιμάστε ξανά.",
   footer: 'Προστατεύεται από το <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (επίσημος ιστότοπος, ανοίγει σε νέα καρτέλα)">ALTCHA</a>',
-  getAudioChallenge: "Λήψη ηχητικής δοκιμασίας",
+  getAudioChallenge: "Αναπαραγωγή του κωδικού σε ήχο",
   label: "Δεν είμαι ρομπότ",
   loading: "Φόρτωση...",
-  reload: "Επαναφόρτωση",
+  reload: "Λήψη νέου κωδικού",
   verify: "Επαλήθευση",
   verificationRequired: "Απαιτείται έλεγχος!",
   verified: "Επαληθεύτηκε",
   verifying: "Γίνεται επαλήθευση...",
   waitAlert: "Γίνεται επαλήθευση... παρακαλώ περιμένετε.",
   cancel: "Ακύρωση",
-  enterCodeFromImage: "Για να συνεχίσετε, εισάγετε τον κωδικό από την παρακάτω εικόνα."
+  close: "Κλείσιμο παραθύρου επαλήθευσης",
+  audioError: "Δεν ήταν δυνατή η αναπαραγωγή του ήχου. Λάβετε νέο κωδικό για να δοκιμάσετε ξανά.",
+  codeImageAlt: "Εικόνα CAPTCHA του κωδικού προς εισαγωγή",
+  enterCodeFromImage: "Για να επιβεβαιώσετε ότι δεν είστε ρομπότ, εισαγάγετε τον κωδικό από την παρακάτω εικόνα."
 };
 globalThis.$altcha.i18n.set("el", i18n);

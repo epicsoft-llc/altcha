@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,18 +107,21 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (official website)",
+  ariaLinkLabel: "Altcha (official website, opens in new tab)",
+  audioError: "The audio could not be played. Get a new code to try again.",
   cancel: "Cancel",
+  close: "Close verification window",
+  codeImageAlt: "CAPTCHA image of the code to enter",
   enterCode: "Enter code",
-  enterCodeAria: "Enter code you hear. Press Space to play audio.",
-  enterCodeFromImage: "To proceed, please enter the code from the image below.",
+  enterCodeAria: "Enter the code from the image. Press Space to hear the code.",
+  enterCodeFromImage: "To confirm you’re not a robot, enter the code from the image below.",
   error: "Verification failed. Try again later.",
   expired: "Verification expired. Try again.",
   footer: 'Protected by <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (official website, opens in new tab)">ALTCHA</a>',
-  getAudioChallenge: "Get an audio challenge",
+  getAudioChallenge: "Play the code audio",
   label: "I’m not a robot",
   loading: "Loading...",
-  reload: "Reload",
+  reload: "Get a new code",
   verify: "Verify",
   verificationRequired: "Verification required!",
   verified: "Verified",

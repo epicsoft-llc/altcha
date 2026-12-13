@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (opinber vefsíða)",
+  ariaLinkLabel: "Altcha (opinber vefsíða, opnast í nýjum flipa)",
   enterCode: "Sláðu inn kóða",
-  enterCodeAria: "Sláðu inn kóðann sem þú heyrir. Ýttu á Space til að spila hljóðið.",
+  enterCodeAria: "Sláðu inn kóðann af myndinni. Ýttu á Space til að heyra kóðann.",
   error: "Staðfesting mistókst. Reyndu aftur síðar.",
   expired: "Staðfesting er útrunnin. Reyndu aftur.",
   footer: 'Verndað af <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (opinber vefsíða, opnast í nýjum flipa)">ALTCHA</a>',
-  getAudioChallenge: "Fá hljóðáskorun",
+  getAudioChallenge: "Spila kóðann sem hljóð",
   label: "Ég er ekki robot",
   loading: "Hleður...",
-  reload: "Hleð aftur",
+  reload: "Fá nýjan kóða",
   verify: "Staðfesta",
   verificationRequired: "Staðfesting er nauðsynleg!",
   verified: "Staðfest",
   verifying: "Að staðfesta...",
   waitAlert: "Að staðfesta... vinsamlegast bíða.",
   cancel: "Hætta við",
-  enterCodeFromImage: "Til að halda áfram, vinsamlegast sláðu inn kóðann af myndinni hér að neðan."
+  close: "Loka staðfestingarglugga",
+  audioError: "Ekki tókst að spila hljóðið. Fáðu nýjan kóða til að reyna aftur.",
+  codeImageAlt: "CAPTCHA-mynd af kóðanum sem á að slá inn",
+  enterCodeFromImage: "Til að staðfesta að þú sért ekki robot skaltu slá inn kóðann af myndinni hér að neðan."
 };
 globalThis.$altcha.i18n.set("is", i18n);

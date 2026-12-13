@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (amptelike webwerf)",
+  ariaLinkLabel: "Altcha (amptelike webwerf, open in nuwe oortjie)",
   enterCode: "Voer kode in",
-  enterCodeAria: "Voer die kode in wat jy hoor. Druk Spasie om die klank af te speel.",
+  enterCodeAria: "Voer die kode van die prentjie in. Druk Spasie om die kode te hoor.",
   error: "Verifikasie het misluk. Probeer later weer.",
   expired: "Verifikasie het verval. Probeer weer.",
   footer: 'Beskerm deur <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (amptelike webwerf, open in nuwe oortjie)">ALTCHA</a>',
-  getAudioChallenge: "Kry ’n klankuitdaging",
+  getAudioChallenge: "Speel die kode as klank",
   label: "Ek is nie ’n robot nie",
   loading: "Laai...",
-  reload: "Laai weer",
+  reload: "Kry ’n nuwe kode",
   verify: "Verifieer",
   verificationRequired: "Verifikasie is vereis!",
   verified: "Geverifieer",
   verifying: "Verifieer...",
   waitAlert: "Verifieer... wag asseblief.",
   cancel: "Kanselleer",
-  enterCodeFromImage: "Om voort te gaan, voer asseblief die kode vanaf die onderstaande prentjie in."
+  close: "Maak verifikasievenster toe",
+  audioError: "Die klank kon nie gespeel word nie. Kry ’n nuwe kode om weer te probeer.",
+  codeImageAlt: "CAPTCHA-prentjie van die kode om in te voer",
+  enterCodeFromImage: "Om te bevestig dat jy nie ’n robot is nie, voer die kode van die prentjie hieronder in."
 };
 globalThis.$altcha.i18n.set("af", i18n);

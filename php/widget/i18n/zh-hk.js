@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,18 +107,21 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (官方網站)",
+  ariaLinkLabel: "Altcha (官方網站，在新分頁中開啟)",
   cancel: "取消",
+  close: "關閉驗證視窗",
+  audioError: "無法播放音訊。請取得新代碼後再試。",
+  codeImageAlt: "包含要輸入代碼嘅 CAPTCHA 圖片",
   enterCode: "輸入代碼",
-  enterCodeAria: "輸入你聽到嘅代碼。按空格鍵播放音訊。",
-  enterCodeFromImage: "要繼續，請輸入下面圖片入面嘅代碼。",
+  enterCodeAria: "輸入圖片入面嘅代碼。按空格鍵收聽代碼。",
+  enterCodeFromImage: "為確認你唔係機械人，請輸入下面圖片入面嘅代碼。",
   error: "驗證失敗。請稍後再試。",
   expired: "驗證已過期。請再試一次。",
   footer: '由 <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (官方網站，在新分頁中開啟)">ALTCHA</a> 提供保護',
-  getAudioChallenge: "取得音訊驗證",
+  getAudioChallenge: "播放代碼音訊",
   label: "我唔係機械人",
   loading: "載入中...",
-  reload: "重新載入",
+  reload: "取得新代碼",
   verify: "驗證",
   verificationRequired: "需要驗證！",
   verified: "已驗證",

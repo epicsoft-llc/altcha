@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (rəsmi vebsayt)",
+  ariaLinkLabel: "Altcha (rəsmi vebsayt, yeni tabda açılır)",
   enterCode: "Kodu daxil edin",
-  enterCodeAria: "Eşitdiyiniz kodu daxil edin. Səsi dinləmək üçün Boşluq düyməsinə basın.",
+  enterCodeAria: "Şəkildəki kodu daxil edin. Kodu dinləmək üçün Boşluq düyməsinə basın.",
   error: "Təsdiqləmə uğursuz oldu. Daha sonra yenidən cəhd edin.",
   expired: "Təsdiqləmə vaxtı bitdi. Yenidən cəhd edin.",
   footer: 'Qorunur <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (rəsmi vebsayt, yeni tabda açılır)">ALTCHA</a> tərəfindən',
-  getAudioChallenge: "Audio tapşırıq alın",
+  getAudioChallenge: "Kodu səsli dinlə",
   label: "Mən robot deyiləm",
   loading: "Yüklənir...",
-  reload: "Yenilə",
+  reload: "Yeni kod al",
   verify: "Təsdiqlə",
   verificationRequired: "Təsdiqləmə tələb olunur!",
   verified: "Təsdiqləndi",
   verifying: "Təsdiqlənir...",
   waitAlert: "Təsdiqlənir... zəhmət olmasa gözləyin.",
   cancel: "İmtina et",
-  enterCodeFromImage: "Davam etmək üçün, zəhmət olmasa aşağıdakı şəkildəki kodu daxil edin."
+  close: "Doğrulama pəncərəsini bağla",
+  audioError: "Səsi oxutmaq mümkün olmadı. Yenidən cəhd etmək üçün yeni kod alın.",
+  codeImageAlt: "Daxil ediləcək kodun CAPTCHA şəkli",
+  enterCodeFromImage: "Robot olmadığınızı təsdiqləmək üçün aşağıdakı şəkildəki kodu daxil edin."
 };
 globalThis.$altcha.i18n.set("az", i18n);

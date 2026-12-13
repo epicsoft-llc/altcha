@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (resmi web sahypa)",
+  ariaLinkLabel: "Altcha (resmi web sahypa, täze goýmada açylýar)",
   enterCode: "Kody giriziň",
-  enterCodeAria: "Eşiden kodyňyzy giriziň. Sesli görkezmäni diňlemek üçin Space basyň.",
+  enterCodeAria: "Suratdaky kody giriziň. Kody diňlemek üçin Space basyň.",
   error: "Barlamak şowsuz boldy. Has soňrak synanyşyň.",
   expired: "Barlamanyň möhleti gutardy. Gaýtadan synanyşyň.",
   footer: 'Goralan <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (resmi web sahypa, täze goýmada açylýar)">ALTCHA</a> tarapyndan',
-  getAudioChallenge: "Sesli tabşyryk alyň",
+  getAudioChallenge: "Kody sesli diňle",
   label: "Men robot däl",
   loading: "Ýüklenýär...",
-  reload: "Täzeden ýükle",
+  reload: "Täze kod al",
   verify: "Barla",
   verificationRequired: "Barlamak zerurdyr!",
   verified: "Barlandy",
   verifying: "Barlanýar...",
   waitAlert: "Barlanýar... garaşyň.",
   cancel: "Ýapmak",
-  enterCodeFromImage: "Dowam etmek üçin, aşakdaky suratyň koduny giriziň."
+  close: "Barlag penjiresini ýap",
+  audioError: "Ses oýnadylyp bilmedi. Täzeden synanyşmak üçin täze kod alyň.",
+  codeImageAlt: "Girizilmeli kodyň CAPTCHA suraty",
+  enterCodeFromImage: "Robot däldigiňizi tassyklamak üçin aşakdaky suratdaky kody giriziň."
 };
 globalThis.$altcha.i18n.set("tk", i18n);

@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (ресми веб-сайт)",
+  ariaLinkLabel: "Altcha (ресми веб-сайт, жаңа қойындыда ашылады)",
   enterCode: "Кодты енгізіңіз",
-  enterCodeAria: "Естіген кодыңызды енгізіңіз. Аудионы ойнату үшін Бос орынды басыңыз.",
+  enterCodeAria: "Суреттегі кодты енгізіңіз. Кодты тыңдау үшін Бос орынды басыңыз.",
   error: "Тексеру сәтсіз аяқталды. Кейінірек қайталаңыз.",
   expired: "Тексеру мерзімі аяқталды. Қайталаңыз.",
   footer: '<a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (ресми веб-сайт, жаңа қойындыда ашылады)">ALTCHA</a> қорғайды',
-  getAudioChallenge: "Аудио сынақ алу",
+  getAudioChallenge: "Кодты аудио түрінде ойнату",
   label: "Мен робот емеспін",
   loading: "Жүктелуде...",
-  reload: "Қайта жүктеу",
+  reload: "Жаңа код алу",
   verify: "Тексеру",
   verificationRequired: "Тексеру талап етіледі!",
   verified: "Тексерілді",
   verifying: "Тексеруде...",
   waitAlert: "Тексерілуде... күте тұрыңыз.",
   cancel: "Болдыру",
-  enterCodeFromImage: "Жалғастыру үшін төмендегі суреттегі кодты енгізіңіз."
+  close: "Тексеру терезесін жабу",
+  audioError: "Аудионы ойнату мүмкін болмады. Қайталап көру үшін жаңа код алыңыз.",
+  codeImageAlt: "Енгізілетін кодтың CAPTCHA суреті",
+  enterCodeFromImage: "Робот емес екеніңізді растау үшін төмендегі суреттегі кодты енгізіңіз."
 };
 globalThis.$altcha.i18n.set("kk", i18n);

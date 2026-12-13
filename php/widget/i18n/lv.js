@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (oficiālā tīmekļa vietne)",
+  ariaLinkLabel: "Altcha (oficiālā tīmekļa vietne, atveras jaunā cilnē)",
   enterCode: "Ievadiet kodu",
-  enterCodeAria: "Ievadiet dzirdamo kodu. Nospiediet atstarpes taustiņu, lai atskaņotu audio.",
+  enterCodeAria: "Ievadiet kodu no attēla. Nospiediet atstarpes taustiņu, lai noklausītos kodu.",
   error: "Verifikācija neizdevās. Mēģiniet vēlāk vēlreiz.",
   expired: "Verifikācijas laiks ir beidzies. Mēģiniet vēlreiz.",
   footer: 'Aizsargāts ar <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (oficiālā tīmekļa vietne, atveras jaunā cilnē)">ALTCHA</a>',
-  getAudioChallenge: "Saņemt audio izaicinājumu",
+  getAudioChallenge: "Atskaņot koda audio",
   label: "Es neesmu robots",
   loading: "Notiek ielāde...",
-  reload: "Pārlādēt",
+  reload: "Saņemt jaunu kodu",
   verify: "Verificēt",
   verificationRequired: "Nepieciešama verifikācija!",
   verified: "Verificēts",
   verifying: "Notiek verifikācija...",
   waitAlert: "Notiek verifikācija... lūdzu, uzgaidiet.",
   cancel: "Atcelt",
-  enterCodeFromImage: "Lai turpinātu, lūdzu, ievadiet zemāk redzamo attēlu kodu."
+  close: "Aizvērt verifikācijas logu",
+  audioError: "Audio nevarēja atskaņot. Saņemiet jaunu kodu, lai mēģinātu vēlreiz.",
+  codeImageAlt: "Ievadāmā koda CAPTCHA attēls",
+  enterCodeFromImage: "Lai apstiprinātu, ka neesat robots, ievadiet kodu no zemāk redzamā attēla."
 };
 globalThis.$altcha.i18n.set("lv", i18n);

@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (الموقع الرسمي)",
+  ariaLinkLabel: "Altcha (الموقع الرسمي، يفتح في علامة تبويب جديدة)",
   enterCode: "أدخل الرمز",
-  enterCodeAria: "أدخل الرمز الذي تسمعه. اضغط على المسافة لتشغيل الصوت.",
+  enterCodeAria: "أدخل الرمز الظاهر في الصورة. اضغط على المسافة لسماع الرمز.",
   error: "فشل التحقق. حاول مرة أخرى لاحقاً.",
   expired: "انتهت صلاحية التحقق. حاول مرة أخرى.",
   footer: 'محمي بواسطة <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (الموقع الرسمي، يفتح في علامة تبويب جديدة)">ALTCHA</a>',
-  getAudioChallenge: "احصل على تحدي صوتي",
+  getAudioChallenge: "تشغيل الرمز صوتياً",
   label: "أنا لست روبوتاً",
   loading: "جارٍ التحميل...",
-  reload: "إعادة تحميل",
+  reload: "الحصول على رمز جديد",
   verify: "تحقق",
   verificationRequired: "مطلوب التحقق!",
   verified: "تم التحقق",
   verifying: "جارٍ التحقق...",
   waitAlert: "جارٍ التحقق... يرجى الانتظار.",
   cancel: "إلغاء",
-  enterCodeFromImage: "للمتابعة، يرجى إدخال الرمز من الصورة أدناه."
+  close: "إغلاق نافذة التحقق",
+  audioError: "تعذّر تشغيل الصوت. احصل على رمز جديد للمحاولة مرة أخرى.",
+  codeImageAlt: "صورة CAPTCHA للرمز المطلوب إدخاله",
+  enterCodeFromImage: "للتأكيد على أنك لست روبوتاً، أدخل الرمز الظاهر في الصورة أدناه."
 };
 globalThis.$altcha.i18n.set("ar", i18n);

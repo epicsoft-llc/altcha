@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (официален уебсайт)",
+  ariaLinkLabel: "Altcha (официален уебсайт, отваря се в нов раздел)",
   enterCode: "Въведете код",
-  enterCodeAria: "Въведете кода, който чувате. Натиснете Space за възпроизвеждане на аудио.",
+  enterCodeAria: "Въведете кода от изображението. Натиснете Space, за да чуете кода.",
   error: "Проверката неуспешна. Моля, опитайте по-късно.",
   expired: "Времето за проверка изтече. Моля, опитайте отново.",
   footer: 'Защитено от <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (официален уебсайт, отваря се в нов раздел)">ALTCHA</a>',
-  getAudioChallenge: "Аудио проверка",
+  getAudioChallenge: "Възпроизвеждане на кода като аудио",
   label: "Аз не съм робот",
   loading: "Зареждане...",
-  reload: "Презареди",
+  reload: "Нов код",
   verify: "Провери",
   verificationRequired: "Изисква се проверка!",
   verified: "Проверено",
   verifying: "Проверява се...",
   waitAlert: "Проверката е в процес... моля изчакайте.",
   cancel: "Отказ",
-  enterCodeFromImage: "За да продължите, моля, въведете кода от изображението по-долу."
+  close: "Затваряне на прозореца за проверка",
+  audioError: "Аудиото не можа да бъде възпроизведено. Поискайте нов код, за да опитате отново.",
+  codeImageAlt: "CAPTCHA изображение на кода за въвеждане",
+  enterCodeFromImage: "За да потвърдите, че не сте робот, въведете кода от изображението по-долу."
 };
 globalThis.$altcha.i18n.set("bg", i18n);

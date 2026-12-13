@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (offizielle Website)",
+  ariaLinkLabel: "Altcha (offizielle Website, öffnet in neuem Tab)",
   enterCode: "Code eingeben",
-  enterCodeAria: "Geben Sie den Code ein, den Sie hören. Drücken Sie die Leertaste, um die Audio abzuspielen.",
+  enterCodeAria: "Geben Sie den Code aus dem Bild ein. Drücken Sie die Leertaste, um den Code anzuhören.",
   error: "Überprüfung fehlgeschlagen. Bitte versuchen Sie es später erneut.",
   expired: "Überprüfung abgelaufen. Bitte versuchen Sie es erneut.",
   footer: 'Geschützt durch <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (offizielle Website, öffnet in neuem Tab)">ALTCHA</a>',
-  getAudioChallenge: "Audio-Herausforderung anfordern",
+  getAudioChallenge: "Code als Audio abspielen",
   label: "Ich bin kein Roboter",
   loading: "Lade...",
-  reload: "Neu laden",
+  reload: "Neuen Code anzeigen",
   verify: "Überprüfen",
   verificationRequired: "Überprüfung erforderlich!",
   verified: "Überprüft",
   verifying: "Wird überprüft...",
   waitAlert: "Überprüfung läuft... bitte warten.",
   cancel: "Abbrechen",
-  enterCodeFromImage: "Um fortzufahren, geben Sie bitte den Code aus dem Bild unten ein."
+  close: "Überprüfungsfenster schließen",
+  audioError: "Das Audio konnte nicht abgespielt werden. Lassen Sie einen neuen Code anzeigen, um es erneut zu versuchen.",
+  codeImageAlt: "CAPTCHA-Bild des einzugebenden Codes",
+  enterCodeFromImage: "Um zu bestätigen, dass Sie kein Roboter sind, geben Sie den Code aus dem Bild unten ein."
 };
 globalThis.$altcha.i18n.set("de", i18n);

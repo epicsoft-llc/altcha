@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (אתר רשמי)",
+  ariaLinkLabel: "Altcha (אתר רשמי, נפתח בכרטיסייה חדשה)",
   enterCode: "הזן קוד",
-  enterCodeAria: "הזן את הקוד שאתה שומע. לחץ על רווח להפעלת השמע.",
+  enterCodeAria: "הזן את הקוד מהתמונה. לחץ על רווח כדי לשמוע את הקוד.",
   error: "האימות נכשל. נסה שוב מאוחר יותר.",
   expired: "תוקף האימות פג. נסה שוב.",
   footer: 'מוגן על ידי <a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (אתר רשמי, נפתח בכרטיסייה חדשה)">ALTCHA</a>',
-  getAudioChallenge: "קבל אתגר שמע",
+  getAudioChallenge: "השמעת הקוד",
   label: "אני לא רובוט",
   loading: "טוען...",
-  reload: "טען מחדש",
+  reload: "קבלת קוד חדש",
   verify: "אמת",
   verificationRequired: "נדרש אימות!",
   verified: "אומת",
   verifying: "מאמת...",
   waitAlert: "מבצע אימות... אנא המתן.",
   cancel: "ביטול",
-  enterCodeFromImage: "כדי להמשיך, אנא הזן את הקוד מהתמונה למטה."
+  close: "סגירת חלון האימות",
+  audioError: "לא ניתן היה להשמיע את השמע. קבלו קוד חדש כדי לנסות שוב.",
+  codeImageAlt: "תמונת CAPTCHA של הקוד להזנה",
+  enterCodeFromImage: "כדי לאשר שאינך רובוט, הזן את הקוד מהתמונה למטה."
 };
 globalThis.$altcha.i18n.set("he", i18n);

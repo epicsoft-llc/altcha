@@ -22,6 +22,10 @@ from it, moves `latest` and creates the GitHub release from the entry below.
   widget files, mail through the host's `mail()` or SMTP, sites in a configuration file next to the clone. It runs from a
   git clone without Composer - see `docs/php.md`. A release adds `altcha-php-X.Y.Z.zip` to the package registry
 
+### Changed
+
+- ALTCHA widget `3.9.0` (was `3.7.0`), in the image and in the PHP edition
+
 ## [0.7.1] - 2026-11-30
 
 ### Changed

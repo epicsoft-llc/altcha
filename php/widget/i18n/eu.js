@@ -3,6 +3,16 @@ const noop = () => {
 function safe_not_equal(a, b) {
   return a != a ? b == b : a !== b || a !== null && typeof a === "object" || typeof a === "function";
 }
+let untracking = false;
+function untrack(fn) {
+  var previous_untracking = untracking;
+  try {
+    untracking = true;
+    return fn();
+  } finally {
+    untracking = previous_untracking;
+  }
+}
 function subscribe_to_store(store2, run, invalidate) {
   if (store2 == null) {
     run(void 0);
@@ -70,16 +80,6 @@ function get(store2) {
   subscribe_to_store(store2, (_) => value = _)();
   return value;
 }
-let untracking = false;
-function untrack(fn) {
-  var previous_untracking = untracking;
-  try {
-    untracking = true;
-    return fn();
-  } finally {
-    untracking = previous_untracking;
-  }
-}
 function store(defaultValue) {
   const scope = {
     get: (name) => {
@@ -107,22 +107,25 @@ globalThis.$altcha = globalThis.$altcha || {
   plugins: /* @__PURE__ */ new Set()
 };
 const i18n = {
-  ariaLinkLabel: "Altcha (webgune ofiziala)",
+  ariaLinkLabel: "Altcha (webgune ofiziala, fitxa berri batean irekitzen da)",
   enterCode: "Sartu kodea",
-  enterCodeAria: "Sartu entzun duzun kodea. Sakatu Espazioa audioa erreproduzitzeko.",
+  enterCodeAria: "Idatzi irudiko kodea. Sakatu Espazioa kodea entzuteko.",
   error: "Egiaztatzeak huts egin du. Saiatu berriro geroago.",
   expired: "Egiaztatzea iraungi da. Saiatu berriro.",
   footer: '<a href="https://altcha.org/" target="_blank" rel="noopener" aria-label="Altcha (webgune ofiziala, fitxa berri batean irekitzen da)">ALTCHA</a>k babestuta',
-  getAudioChallenge: "Jaso audio-erronka bat",
+  getAudioChallenge: "Erreproduzitu kodearen audioa",
   label: "Ez naiz robot bat",
   loading: "Kargatzen...",
-  reload: "Birkargatu",
+  reload: "Lortu kode berri bat",
   verify: "Egiaztatu",
   verificationRequired: "Egiaztatzea beharrezkoa da!",
   verified: "Egiaztatuta",
   verifying: "Egiaztatzen...",
   waitAlert: "Egiaztatzen... itxaron mesedez.",
   cancel: "Utzi",
-  enterCodeFromImage: "Jarraitzeko, idatzi beheko irudiko kodea."
+  close: "Itxi egiaztapen-leihoa",
+  audioError: "Ezin izan da audioa erreproduzitu. Lortu kode berri bat berriro saiatzeko.",
+  codeImageAlt: "Idatzi beharreko kodearen CAPTCHA irudia",
+  enterCodeFromImage: "Robot bat ez zarela berresteko, idatzi beheko irudiko kodea."
 };
 globalThis.$altcha.i18n.set("eu", i18n);
