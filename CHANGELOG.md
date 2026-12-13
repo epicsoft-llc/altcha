@@ -13,7 +13,7 @@ the versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 **A release is a git tag `X.Y.Z`** that matches `version` in `package.json`. CI builds `X.Y.Z`, `X.Y`, `X`
 from it, moves `latest` and creates the GitHub release from the entry below.
 
-## [Unreleased]
+## [0.8.0] - 2026-12-13
 
 ### Added
 
@@ -25,6 +25,11 @@ from it, moves `latest` and creates the GitHub release from the entry below.
 ### Changed
 
 - ALTCHA widget `3.9.0` (was `3.7.0`), in the image and in the PHP edition
+
+### Security
+
+- The image is rebuilt on Node.js `24.24.0` (was `24.22.3`), a security release, and on Alpine `3.25` with
+  OpenSSL `3.5.10` (was `3.5.9`)
 
 ## [0.7.1] - 2026-11-30
 
