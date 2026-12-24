@@ -65,7 +65,7 @@ cd ~                                   # the webspace root, above the document r
 git clone --branch main https://gitlab.com/epicsoft-networks/altcha.git altcha
 cp altcha/php/config.example.php altcha-config.php
 git -C altcha pull                     # an update
-git -C altcha checkout 0.8.0           # or a release: tags X.Y.Z
+git -C altcha checkout 0.9.0           # or a release: tags X.Y.Z
 ```
 
 ### ZIP

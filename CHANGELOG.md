@@ -13,6 +13,13 @@ the versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 **A release is a git tag `X.Y.Z`** that matches `version` in `package.json`. CI builds `X.Y.Z`, `X.Y`, `X`
 from it, moves `latest` and creates the GitHub release from the entry below.
 
+## [0.9.0] - 2026-12-24
+
+### Changed
+
+- The page on `GET /` has a new look. It shows a search of the kind the widget does: the SHA-256 hashes of consecutive
+  numbers up to the first that starts with `000`, computed at start. The `PAGE_*` variables work as before
+
 ## [0.8.0] - 2026-12-13
 
 ### Added

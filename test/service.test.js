@@ -115,6 +115,9 @@ describe('public port', () => {
     for (const href of ['https://gitlab.com/epicsoft-networks/altcha', 'https://github.com/epicsoft-llc/altcha', 'https://hub.docker.com/r/epicsoft/altcha']) {
       assert.ok(page.includes(`href="${href}"`), href);
     }
+    const found = page.match(/number (\d+) is the first whose hash starts with (0+)\./);
+    const digest = crypto.createHash('sha256').update(`altcha:${found[1]}`).digest('hex');
+    assert.ok(digest.startsWith(found[2]) && page.includes(`<b>${found[1]}</b><span>${digest}</span><svg`));
     const style = page.match(/<style>([\s\S]*?)<\/style>/)[1];
     const hash = crypto.createHash('sha256').update(style).digest('base64');
     assert.ok(response.headers.get('content-security-policy').includes(`style-src 'sha256-${hash}'`));
