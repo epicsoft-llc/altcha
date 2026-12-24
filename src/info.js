@@ -3,6 +3,7 @@
 
 import crypto from 'node:crypto';
 
+const CHECK = '<path d="M4.5 12.5l5 5 10-11"/>';
 const SHIELD = '<path d="M12 3l7.5 3v5.5c0 4.6-3.1 8.4-7.5 9.9-4.4-1.5-7.5-5.3-7.5-9.9V6L12 3z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.6"/>';
 
 // Marks of GitLab, GitHub and Docker from simple-icons 13.21.0 (CC0-1.0).
@@ -21,47 +22,65 @@ const LINKS = [
 const STYLE = `
 :root {
   color-scheme: light;
-  --page: #f4f4f1;
-  --surface: #fcfcfb;
-  --ink: #0b0b0b;
-  --ink-2: #52514e;
-  --border: rgba(11, 11, 11, 0.1);
-  --accent: #256abf;
+  --ink: #0b1b2b;
+  --text: #122032;
+  --muted: #4a5d70;
+  --line: #d9e3ec;
+  --brand: #04a9f3;
+  --brand-strong: #0270a8;
+  --on-dark: #dce8f2;
+  --on-dark-muted: #9db2c6;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  line-height: 1.55;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --page: #0d0d0d;
-    --surface: #1a1a19;
-    --ink: #ffffff;
-    --ink-2: #c3c2b7;
-    --border: rgba(255, 255, 255, 0.1);
-    --accent: #3987e5;
-  }
+  line-height: 1.6;
 }
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 16px; background: var(--page); color: var(--ink); }
-main { width: 100%; max-width: 34rem; padding: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
-header { display: flex; align-items: center; gap: 12px; }
-h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
-p { margin: 16px 0 0; color: var(--ink-2); }
-p.lead { color: var(--ink); font-size: 1.125rem; }
-a { color: var(--accent); }
-a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #fff; color: var(--text); }
+a { color: var(--brand-strong); text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
 svg { flex: none; width: 24px; height: 24px; fill: currentColor; }
-svg.shield { width: 32px; height: 32px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-ul { display: grid; gap: 8px; margin: 24px 0 0; padding: 0; list-style: none; }
-li a { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 8px; color: var(--ink); text-decoration: none; }
-li a:hover { border-color: var(--accent); }
-li span { display: grid; }
-li small { color: var(--ink-2); overflow-wrap: anywhere; }
-footer { margin-top: 24px; color: var(--ink-2); font-size: 0.875rem; }
-footer p { margin: 0 0 6px; color: inherit; }
-footer .operator { display: flex; align-items: center; gap: 8px; }
+.inner { width: 100%; max-width: 1228px; margin: 0 auto; padding: 0 24px; }
+.hero { flex: 1; display: flex; overflow: hidden; background: var(--ink); color: var(--on-dark); }
+.hero .inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: center; }
+.name { display: flex; align-items: center; gap: 12px; margin: 0; color: #fff; font-weight: 600; }
+.name svg { width: 32px; height: 32px; fill: none; stroke: var(--brand); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+h1 { margin: 28px 0 0; color: #fff; font-size: clamp(2.125rem, 4.2vw, 3.5rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+.hero p { margin: 24px 0 0; text-wrap: pretty; }
+.hero p.name { margin: 0; }
+.lead { font-size: 1.125rem; }
+.hero a { color: #fff; }
+/* contain: the rows run out of the hero at the top and do not make it taller */
+.work { contain: size; align-self: stretch; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; min-height: 600px; padding-bottom: 72px; }
+.tries { margin: 0; padding: 0; list-style: none; color: #6f8aa3; font: 0.875rem/28px ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; white-space: nowrap; }
+.tries li { display: grid; grid-template-columns: 5ch minmax(0, 1fr) 20px; gap: 16px; padding: 0 16px; }
+.tries b { font-weight: inherit; }
+.tries span { overflow: hidden; mask-image: linear-gradient(90deg, #000 75%, transparent); }
+.tries li:last-child { align-items: center; margin-top: 10px; padding: 10px 16px; border-radius: 8px; background: var(--brand); color: var(--ink); font-weight: 600; }
+.tries svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.work p { margin: 20px 0 0; padding: 0 16px; color: var(--on-dark-muted); font-size: 0.9375rem; }
+.text { padding: 72px 0; }
+.links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin: 0; padding: 32px 0; list-style: none; }
+.links a { display: flex; align-items: center; gap: 14px; min-height: 64px; color: var(--ink); text-decoration: none; }
+.links a:hover strong { color: var(--brand-strong); text-decoration: underline; }
+.links span { display: grid; min-width: 0; line-height: 1.4; }
+.links strong { font-weight: 600; }
+.links small { color: var(--muted); font-size: 0.875rem; overflow-wrap: anywhere; }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 0.875rem; }
+footer .inner { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 32px; padding-top: 16px; padding-bottom: 16px; }
+footer p, footer nav { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; }
 footer img { height: 24px; width: auto; }
-footer nav { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+footer nav { flex-wrap: wrap; gap: 0 24px; margin-left: auto; }
+footer nav a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 60rem) {
+  .hero .inner { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 0; }
+  .text { padding: 48px 0 32px; }
+  .work { contain: none; min-height: 0; padding-bottom: 40px; }
+  .tries li { padding: 0 12px; gap: 12px; }
+  .tries li:last-child { padding: 10px 12px; }
+  .tries li:nth-last-child(n + 9) { display: none; }
+  .work p { padding: 0 12px; }
+  .links { grid-template-columns: minmax(0, 1fr); padding: 20px 0; }
+  footer nav { margin-left: 0; }
+}
 `;
 
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -69,6 +88,20 @@ const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&
 const escapeHtml = (value) => value.replace(/[&<>"']/g, (c) => ESCAPES[c]);
 
 const sha256 = (data, encoding) => crypto.createHash('sha256').update(data).digest(encoding);
+
+// The picture of the page is the work itself: the numbers up to the first whose hash starts with PREFIX.
+const PREFIX = '000';
+const TRIES_SHOWN = 44;
+
+function search() {
+  const tries = [];
+  do {
+    tries.push(sha256(`altcha:${tries.length}`, 'hex'));
+  } while (!tries.at(-1).startsWith(PREFIX));
+  const found = tries.length - 1;
+  const rows = tries.map((hash, number) => `<li><b>${number}</b><span>${hash}</span>${number === found ? `<svg viewBox="0 0 24 24">${CHECK}</svg>` : ''}</li>`);
+  return { found, rows: rows.slice(-TRIES_SHOWN) };
+}
 
 // Name, link, logo and legal pages of the operator (PAGE_*); without them the footer only names the license.
 function footer({ operator, operatorUrl, logo, imprintUrl, privacyUrl }) {
@@ -82,14 +115,15 @@ function footer({ operator, operatorUrl, logo, imprintUrl, privacyUrl }) {
   if (legal.length > 0) {
     lines.push(`<nav aria-label="Legal">${legal.map(([href, label]) => `<a href="${escapeHtml(href)}">${label}</a>`).join('')}</nav>`);
   }
-  return `<footer>${lines.join('\n')}</footer>`;
+  return `<footer><div class="inner">${lines.join('\n')}</div></footer>`;
 }
 
 export function createInfoPage(settings) {
-  const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#256abf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${SHIELD}</svg>`;
+  const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#0270a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${SHIELD}</svg>`;
   const links = LINKS.map(({ mark, label, href }) =>
     `<li><a href="${href}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${MARKS[mark]}"/></svg>`
-    + `<span><strong>${label}</strong><small>${href.replace('https://', '')}</small></span></a></li>`);
+    + `<span><strong>${label}</strong><small>${href.replace('https://', '').replaceAll('/', '/<wbr>')}</small></span></a></li>`);
+  const { found, rows } = search();
   const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -102,15 +136,28 @@ export function createInfoPage(settings) {
 <style>${STYLE}</style>
 </head>
 <body>
-<main>
-<header><svg class="shield" viewBox="0 0 24 24" aria-hidden="true">${SHIELD}</svg><h1>ALTCHA service</h1></header>
+<main class="hero">
+<div class="inner">
+<div class="text">
+<p class="name"><svg viewBox="0 0 24 24" aria-hidden="true">${SHIELD}</svg>ALTCHA service</p>
+<h1>A little work instead of a puzzle</h1>
 <p class="lead">Self-hosted ALTCHA challenge, verification and form mail service with an admin web UI.</p>
 <p>This server issues and checks the proof-of-work challenges of the <a href="https://altcha.org">ALTCHA</a> widget for the websites that use it and delivers their forms and newsletter sign-ups. It has no other pages.</p>
-<ul>
+</div>
+<div class="work">
+<ol class="tries" aria-hidden="true">
+${rows.join('\n')}
+</ol>
+<p>SHA-256 of altcha:0, altcha:1 and so on: number ${found} is the first whose hash starts with ${PREFIX}. A browser does a search of this kind before a form is accepted, and the server checks the result at once.</p>
+</div>
+</div>
+</main>
+<nav class="inner" aria-label="Source and image">
+<ul class="links">
 ${links.join('\n')}
 </ul>
+</nav>
 ${footer(settings)}
-</main>
 </body>
 </html>
 `;
