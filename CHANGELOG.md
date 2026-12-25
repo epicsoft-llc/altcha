@@ -13,6 +13,13 @@ the versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 **A release is a git tag `X.Y.Z`** that matches `version` in `package.json`. CI builds `X.Y.Z`, `X.Y`, `X`
 from it, moves `latest` and creates the GitHub release from the entry below.
 
+## [0.9.1] - 2026-12-25
+
+### Changed
+
+- ALTCHA widget `3.9.2` (was `3.9.0`), in the image and in the PHP edition. A custom `verifyFunction` is called after
+  every solved challenge now, before only after a code challenge; with a `verifyUrl` set it is not called
+
 ## [0.9.0] - 2026-12-24
 
 ### Changed
