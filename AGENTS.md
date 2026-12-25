@@ -188,6 +188,7 @@ Pipeline: `.gitlab-ci.yml`
 | `release` | tag `X.Y.Z` | fails unless the tag equals `package.json` `version`; images `X.Y.Z`, `X.Y`, `X`, `latest` to both registries |
 | `uploadReadme` | branch `main` | README as Docker Hub description |
 | `github-release` | tag `X.Y.Z`, after `release` | waits for the tag on GitHub, creates the release from the `CHANGELOG.md` entry |
+| `DEP:image`, `SEC:image` | default branch | warn about updates and known vulnerabilities in the published images, see [image-check](https://gitlab.com/epicsoft-networks/ci/-/blob/main/image-check/README.md) |
 | `php-release` | tag `X.Y.Z` | `altcha-php-X.Y.Z.zip` (folder `altcha`, PHP edition without tests and tools) to the generic package registry, with the job token |
 
 Images are built for `linux/amd64` and `linux/arm64`. CI variables: `DOCKER_HUB_USER`, `DOCKER_HUB_TOKEN`,
